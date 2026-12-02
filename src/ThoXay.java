@@ -28,26 +28,17 @@ public abstract class ThoXay implements IAction {
         return value.trim();
     }
 
-    public String getMaTho() {
-        return maTho;
-    }
-
+    public String getMaTho() { return maTho; }
     public final void setMaTho(String maTho) {
         this.maTho = requireNonBlank(maTho, "Mã thợ");
     }
 
-    public String getHoTen() {
-        return hoTen;
-    }
-
+    public String getHoTen() { return hoTen; }
     public final void setHoTen(String hoTen) {
         this.hoTen = requireNonBlank(hoTen, "Họ tên");
     }
 
-    public int getNamSinh() {
-        return namSinh;
-    }
-
+    public int getNamSinh() { return namSinh; }
     public final void setNamSinh(int namSinh) {
         if (namSinh < 1940 || namSinh > 2008) {
             throw new IllegalArgumentException("Năm sinh phải nằm trong khoảng 1940 - 2008.");
@@ -55,10 +46,7 @@ public abstract class ThoXay implements IAction {
         this.namSinh = namSinh;
     }
 
-    public int getSoNgayCong() {
-        return soNgayCong;
-    }
-
+    public int getSoNgayCong() { return soNgayCong; }
     public final void setSoNgayCong(int soNgayCong) {
         if (soNgayCong < 0 || soNgayCong > 31) {
             throw new IllegalArgumentException("Số ngày công phải nằm trong khoảng 0 - 31.");
@@ -66,10 +54,7 @@ public abstract class ThoXay implements IAction {
         this.soNgayCong = soNgayCong;
     }
 
-    public double getLuongCoBanNgay() {
-        return luongCoBanNgay;
-    }
-
+    public double getLuongCoBanNgay() { return luongCoBanNgay; }
     public final void setLuongCoBanNgay(double luongCoBanNgay) {
         if (luongCoBanNgay < 0) {
             throw new IllegalArgumentException("Lương cơ bản theo ngày không được âm.");
@@ -87,19 +72,16 @@ public abstract class ThoXay implements IAction {
 
     @Override
     public void hienThiThongTin() {
-        System.out.println("--------------------------------------------------");
-        System.out.printf("Mã thợ          : %s%n", maTho);
-        System.out.printf("Họ và tên       : %s%n", hoTen);
-        System.out.printf("Chức vụ         : %s%n", layChucVu());
-        System.out.printf("Năm sinh        : %d%n", namSinh);
-        System.out.printf("Số ngày công    : %d ngày%n", soNgayCong);
-        System.out.printf("Lương cơ bản    : %,.0f VNĐ/ngày%n", luongCoBanNgay);
-        System.out.printf("Tổng lương tháng: %,.0f VNĐ%n", tinhLuong());
+        System.out.println("Mã thợ: " + maTho + " | Họ tên: " + hoTen
+                + " | Chức vụ: " + layChucVu() + " | Năm sinh: " + namSinh
+                + " | Ngày công: " + soNgayCong
+                + " | Lương CB: " + String.format("%,.0f", luongCoBanNgay) + " VNĐ"
+                + " | Tổng lương: " + String.format("%,.0f", tinhLuong()) + " VNĐ");
     }
 
     @Override
     public String toString() {
-        return String.format("%s [%s - %s] | Ngày công: %d | Lương: %,.0f VNĐ",
-                layChucVu(), maTho, hoTen, soNgayCong, tinhLuong());
+        return layChucVu() + " [" + maTho + " - " + hoTen + "] | Lương: "
+                + String.format("%,.0f", tinhLuong()) + " VNĐ";
     }
 }

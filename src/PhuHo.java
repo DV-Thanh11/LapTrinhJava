@@ -18,10 +18,7 @@ public class PhuHo extends ThoXay {
         setHoTroAnCa(hoTroAnCa);
     }
 
-    public int getSoGioTangCa() {
-        return soGioTangCa;
-    }
-
+    public int getSoGioTangCa() { return soGioTangCa; }
     public final void setSoGioTangCa(int soGioTangCa) {
         if (soGioTangCa < 0) {
             throw new IllegalArgumentException("Số giờ tăng ca không được âm.");
@@ -29,10 +26,7 @@ public class PhuHo extends ThoXay {
         this.soGioTangCa = soGioTangCa;
     }
 
-    public double getDonGiaTangCa() {
-        return donGiaTangCa;
-    }
-
+    public double getDonGiaTangCa() { return donGiaTangCa; }
     public final void setDonGiaTangCa(double donGiaTangCa) {
         if (donGiaTangCa < 0) {
             throw new IllegalArgumentException("Đơn giá tăng ca không được âm.");
@@ -40,10 +34,7 @@ public class PhuHo extends ThoXay {
         this.donGiaTangCa = donGiaTangCa;
     }
 
-    public double getHoTroAnCa() {
-        return hoTroAnCa;
-    }
-
+    public double getHoTroAnCa() { return hoTroAnCa; }
     public final void setHoTroAnCa(double hoTroAnCa) {
         if (hoTroAnCa < 0) {
             throw new IllegalArgumentException("Hỗ trợ ăn ca không được âm.");
@@ -52,27 +43,23 @@ public class PhuHo extends ThoXay {
     }
 
     @Override
-    public String layChucVu() {
-        return "Phụ hồ";
-    }
+    public String layChucVu() { return "Phụ hồ"; }
 
     @Override
     public double tinhLuong() {
-        // Lương phụ hồ gồm ngày công cơ bản, tiền tăng ca theo giờ và hỗ trợ ăn ca
         return (getSoNgayCong() * luongCoBanNgay) + (soGioTangCa * donGiaTangCa) + hoTroAnCa;
     }
 
     @Override
     public void lamViec() {
-        System.out.printf("%s (%s) đang trộn vữa và vận chuyển gạch phục vụ tổ thi công.%n",
-                getHoTen(), getMaTho());
+        System.out.println(getHoTen() + " (" + getMaTho() + ") đang trộn vữa và vận chuyển gạch phục vụ tổ thi công.");
     }
 
     @Override
     public void hienThiThongTin() {
         super.hienThiThongTin();
-        System.out.printf("Số giờ tăng ca  : %d giờ%n", soGioTangCa);
-        System.out.printf("Đơn giá tăng ca : %,.0f VNĐ/giờ%n", donGiaTangCa);
-        System.out.printf("Hỗ trợ ăn ca    : %,.0f VNĐ%n", hoTroAnCa);
+        System.out.println("Tăng ca: " + soGioTangCa + " giờ | Đơn giá TC: "
+                + String.format("%,.0f", donGiaTangCa) + " VNĐ | Hỗ trợ ăn ca: "
+                + String.format("%,.0f", hoTroAnCa) + " VNĐ");
     }
 }

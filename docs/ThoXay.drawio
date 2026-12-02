@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="thoxay" name="Class Diagram">
+    <mxGraphModel dx="1615" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ia" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;IAction&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ tinhLuong(): double&lt;br/&gt;+ hienThiThongTin(): void&lt;br/&gt;+ lamViec(): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="115" width="300" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;ThoXay&lt;/i&gt;&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- maTho: String&lt;br/&gt;- hoTen: String&lt;br/&gt;- namSinh: int&lt;br/&gt;- soNgayCong: int&lt;br/&gt;# luongCoBanNgay: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ThoXay()&lt;br/&gt;+ ThoXay(maTho: String, hoTen: String, namSinh: int, soNgayCong: int, luongCoBanNgay: double)&lt;br/&gt;- requireNonBlank(value: String, fieldName: String): String&lt;br/&gt;+ getMaTho(): String&lt;br/&gt;+ setMaTho(maTho: String): void&lt;br/&gt;+ getHoTen(): String&lt;br/&gt;+ setHoTen(hoTen: String): void&lt;br/&gt;+ getNamSinh(): int&lt;br/&gt;+ setNamSinh(namSinh: int): void&lt;br/&gt;+ getSoNgayCong(): int&lt;br/&gt;+ setSoNgayCong(soNgayCong: int): void&lt;br/&gt;+ getLuongCoBanNgay(): double&lt;br/&gt;+ setLuongCoBanNgay(luongCoBanNgay: double): void&lt;br/&gt;&lt;i&gt;+ layChucVu(): String {abstract}&lt;/i&gt;&lt;br/&gt;&lt;i&gt;+ tinhLuong(): double {abstract}&lt;/i&gt;&lt;br/&gt;&lt;i&gt;+ lamViec(): void {abstract}&lt;/i&gt;&lt;br/&gt;+ hienThiThongTin(): void&lt;br/&gt;+ toString(): String&lt;/p&gt;" vertex="1">
+          <mxGeometry height="470" width="540" x="460" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tc" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ThoChinh&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- bacTho: int&lt;br/&gt;- heSoTayNghe: double&lt;br/&gt;- phuCapTrachNhiem: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ThoChinh()&lt;br/&gt;+ ThoChinh(maTho: String, hoTen: String, namSinh: int, soNgayCong: int,&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;luongCoBanNgay: double, bacTho: int, heSoTayNghe: double, phuCapTrachNhiem: double)&lt;br/&gt;+ getBacTho(): int&lt;br/&gt;+ setBacTho(bacTho: int): void&lt;br/&gt;+ getHeSoTayNghe(): double&lt;br/&gt;+ setHeSoTayNghe(heSoTayNghe: double): void&lt;br/&gt;+ getPhuCapTrachNhiem(): double&lt;br/&gt;+ setPhuCapTrachNhiem(phuCapTrachNhiem: double): void&lt;br/&gt;+ layChucVu(): String&lt;br/&gt;+ tinhLuong(): double&lt;br/&gt;+ lamViec(): void&lt;br/&gt;+ hienThiThongTin(): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="350" width="520" x="20" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="ph" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PhuHo&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- soGioTangCa: int&lt;br/&gt;- donGiaTangCa: double&lt;br/&gt;- hoTroAnCa: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ PhuHo()&lt;br/&gt;+ PhuHo(maTho: String, hoTen: String, namSinh: int, soNgayCong: int,&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;luongCoBanNgay: double, soGioTangCa: int, donGiaTangCa: double, hoTroAnCa: double)&lt;br/&gt;+ getSoGioTangCa(): int&lt;br/&gt;+ setSoGioTangCa(soGioTangCa: int): void&lt;br/&gt;+ getDonGiaTangCa(): double&lt;br/&gt;+ setDonGiaTangCa(donGiaTangCa: double): void&lt;br/&gt;+ getHoTroAnCa(): double&lt;br/&gt;+ setHoTroAnCa(hoTroAnCa: double): void&lt;br/&gt;+ layChucVu(): String&lt;br/&gt;+ tinhLuong(): double&lt;br/&gt;+ lamViec(): void&lt;br/&gt;+ hienThiThongTin(): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="350" width="520" x="960" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="mn" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Main&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ main(args: String[]): void&lt;/p&gt;" vertex="1">
+          <mxGeometry height="80" width="320" x="580" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="tx" style="endArrow=block;endSize=16;endFill=0;dashed=1;html=1;rounded=0;" target="ia" value="implements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="tc" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="tx" value="Extends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ph" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="tx" value="Extends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="mn" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="tc" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="mn" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;" target="ph" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="mn" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="tx" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

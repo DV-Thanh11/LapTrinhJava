@@ -13,6 +13,7 @@ Dự án minh họa đầy đủ các nguyên lý Lập trình Hướng đối t
 ```text
 LTjava/
 ├── docs/
+│   ├── ThoXay.drawio      # File sơ đồ lớp UML mở trực tiếp trên app.diagrams.net
 │   ├── so_do_lop.md       # Sơ đồ lớp UML (Mermaid) và giải thích thiết kế TH2
 │   └── so_do_lop.svg      # Ảnh sơ đồ lớp UML dạng vector (mở trực tiếp trên trình duyệt)
 ├── src/
@@ -30,6 +31,7 @@ LTjava/
 ## Sơ đồ lớp UML
 
 Xem chi tiết sơ đồ lớp TH2 (`<<interface>>`, `<<abstract>>`, `implements`, `extends` và quan hệ phụ thuộc từ `Main`) tại:
+- [docs/ThoXay.drawio](docs/ThoXay.drawio) (mở/chỉnh sửa trực tiếp trên [app.diagrams.net](https://app.diagrams.net/))
 - [docs/so_do_lop.md](docs/so_do_lop.md)
 - [docs/so_do_lop.svg](docs/so_do_lop.svg)
 

@@ -18,10 +18,7 @@ public class ThoChinh extends ThoXay {
         setPhuCapTrachNhiem(phuCapTrachNhiem);
     }
 
-    public int getBacTho() {
-        return bacTho;
-    }
-
+    public int getBacTho() { return bacTho; }
     public final void setBacTho(int bacTho) {
         if (bacTho < 1 || bacTho > 7) {
             throw new IllegalArgumentException("Bậc thợ phải nằm trong khoảng 1 - 7.");
@@ -29,10 +26,7 @@ public class ThoChinh extends ThoXay {
         this.bacTho = bacTho;
     }
 
-    public double getHeSoTayNghe() {
-        return heSoTayNghe;
-    }
-
+    public double getHeSoTayNghe() { return heSoTayNghe; }
     public final void setHeSoTayNghe(double heSoTayNghe) {
         if (heSoTayNghe < 1.0) {
             throw new IllegalArgumentException("Hệ số tay nghề phải >= 1.0.");
@@ -40,10 +34,7 @@ public class ThoChinh extends ThoXay {
         this.heSoTayNghe = heSoTayNghe;
     }
 
-    public double getPhuCapTrachNhiem() {
-        return phuCapTrachNhiem;
-    }
-
+    public double getPhuCapTrachNhiem() { return phuCapTrachNhiem; }
     public final void setPhuCapTrachNhiem(double phuCapTrachNhiem) {
         if (phuCapTrachNhiem < 0) {
             throw new IllegalArgumentException("Phụ cấp trách nhiệm không được âm.");
@@ -52,27 +43,22 @@ public class ThoChinh extends ThoXay {
     }
 
     @Override
-    public String layChucVu() {
-        return "Thợ chính";
-    }
+    public String layChucVu() { return "Thợ chính"; }
 
     @Override
     public double tinhLuong() {
-        // Lương thợ chính nhân hệ số tay nghề và cộng phụ cấp trách nhiệm
         return (getSoNgayCong() * luongCoBanNgay * heSoTayNghe) + phuCapTrachNhiem;
     }
 
     @Override
     public void lamViec() {
-        System.out.printf("%s (%s - Bậc %d) đang đọc bản vẽ và xây tô kết cấu chính.%n",
-                getHoTen(), getMaTho(), bacTho);
+        System.out.println(getHoTen() + " (" + getMaTho() + " - Bậc " + bacTho + ") đang đọc bản vẽ và xây tô kết cấu chính.");
     }
 
     @Override
     public void hienThiThongTin() {
         super.hienThiThongTin();
-        System.out.printf("Bậc thợ         : Bậc %d%n", bacTho);
-        System.out.printf("Hệ số tay nghề  : %.2f%n", heSoTayNghe);
-        System.out.printf("Phụ cấp TN      : %,.0f VNĐ%n", phuCapTrachNhiem);
+        System.out.println("Bậc thợ: " + bacTho + " | Hệ số tay nghề: " + heSoTayNghe
+                + " | Phụ cấp TN: " + String.format("%,.0f", phuCapTrachNhiem) + " VNĐ");
     }
 }
