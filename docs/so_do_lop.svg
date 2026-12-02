@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #1e293b; stroke-width: 2; rx: 6; }
+      .header-parent { fill: #1d4ed8; }
+      .header-child { fill: #0f766e; }
+      .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-style: italic; fill: #dbeafe; text-anchor: middle; }
+      .text { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; fill: #0f172a; }
+      .override { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; font-weight: bold; fill: #b45309; }
+      .divider { stroke: #cbd5e1; stroke-width: 1.5; }
+      .inherit { stroke: #1e293b; stroke-width: 2; fill: none; }
+      .arrow-head { fill: #ffffff; stroke: #1e293b; stroke-width: 2; }
+      .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1060" height="760" />
+
+  <!-- Title -->
+  <text x="530" y="30" style="font-family:'Segoe UI',Arial,sans-serif;font-size:20px;font-weight:bold;fill:#0f172a;text-anchor:middle;">
+    SƠ ĐỒ LỚP UML - CHỦ ĐỀ THỢ XÂY (TH1)
+  </text>
+
+  <!-- Parent Class: ThoXay -->
+  <g transform="translate(270, 50)">
+    <rect class="box" width="520" height="315" />
+    <path class="header-parent" d="M 0,6 Q 0,0 6,0 L 514,0 Q 520,0 520,6 L 520,48 L 0,48 Z" />
+    <text class="sub" x="260" y="18">&lt;&lt;Lớp cha&gt;&gt;</text>
+    <text class="title" x="260" y="38">ThoXay</text>
+
+    <!-- Attributes -->
+    <text class="text" x="14" y="68">- maTho : String</text>
+    <text class="text" x="14" y="86">- hoTen : String</text>
+    <text class="text" x="14" y="104">- namSinh : int</text>
+    <text class="text" x="14" y="122">- soNgayCong : int</text>
+    <text class="text" x="14" y="140"># luongCoBanNgay : double</text>
+
+    <line class="divider" x1="0" y1="152" x2="520" y2="152" />
+
+    <!-- Methods -->
+    <text class="text" x="14" y="172">+ ThoXay()</text>
+    <text class="text" x="14" y="190">+ ThoXay(maTho, hoTen, namSinh, soNgayCong, luongCoBanNgay)</text>
+    <text class="text" x="14" y="208">+ getMaTho() / setMaTho(maTho)</text>
+    <text class="text" x="14" y="226">+ getHoTen() / setHoTen(hoTen)</text>
+    <text class="text" x="14" y="244">+ getNamSinh() / setNamSinh(namSinh)</text>
+    <text class="text" x="14" y="262">+ getSoNgayCong() / setSoNgayCong(soNgayCong)</text>
+    <text class="text" x="14" y="280">+ getLuongCoBanNgay() / setLuongCoBanNgay(luongCoBanNgay)</text>
+    <text class="text" x="14" y="298">+ layChucVu() : String | + tinhLuong() : double | + hienThiThongTin() : void</text>
+  </g>
+
+  <!-- Inheritance Connectors -->
+  <line class="inherit" x1="530" y1="365" x2="530" y2="405" />
+  <line class="inherit" x1="255" y1="405" x2="805" y2="405" />
+  <line class="inherit" x1="255" y1="405" x2="255" y2="445" />
+  <line class="inherit" x1="805" y1="405" x2="805" y2="445" />
+  <polygon class="arrow-head" points="530,365 520,383 540,383" />
+  <text class="label" x="355" y="398">extends (kế thừa)</text>
+  <text class="label" x="625" y="398">extends (kế thừa)</text>
+
+  <!-- Child Class 1: ThoChinh -->
+  <g transform="translate(25, 445)">
+    <rect class="box" width="460" height="285" />
+    <path class="header-child" d="M 0,6 Q 0,0 6,0 L 454,0 Q 460,0 460,6 L 460,48 L 0,48 Z" />
+    <text class="sub" x="230" y="18">&lt;&lt;Lớp con&gt;&gt;</text>
+    <text class="title" x="230" y="38">ThoChinh</text>
+
+    <!-- Attributes -->
+    <text class="text" x="14" y="68">- bacTho : int</text>
+    <text class="text" x="14" y="86">- heSoTayNghe : double</text>
+    <text class="text" x="14" y="104">- phuCapTrachNhiem : double</text>
+
+    <line class="divider" x1="0" y1="116" x2="460" y2="116" />
+
+    <!-- Methods -->
+    <text class="text" x="14" y="136">+ ThoChinh()</text>
+    <text class="text" x="14" y="154">+ ThoChinh(..., bacTho, heSoTayNghe, phuCapTrachNhiem)</text>
+    <text class="text" x="14" y="172">+ getBacTho() / setBacTho(bacTho)</text>
+    <text class="text" x="14" y="190">+ getHeSoTayNghe() / setHeSoTayNghe(heSoTayNghe)</text>
+    <text class="text" x="14" y="208">+ getPhuCapTrachNhiem() / setPhuCapTrachNhiem(...)</text>
+    <text class="override" x="14" y="232">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
+    <text class="override" x="14" y="250">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
+    <text class="override" x="14" y="268">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
+  </g>
+
+  <!-- Child Class 2: PhuHo -->
+  <g transform="translate(575, 445)">
+    <rect class="box" width="460" height="285" />
+    <path class="header-child" d="M 0,6 Q 0,0 6,0 L 454,0 Q 460,0 460,6 L 460,48 L 0,48 Z" />
+    <text class="sub" x="230" y="18">&lt;&lt;Lớp con&gt;&gt;</text>
+    <text class="title" x="230" y="38">PhuHo</text>
+
+    <!-- Attributes -->
+    <text class="text" x="14" y="68">- soGioTangCa : int</text>
+    <text class="text" x="14" y="86">- donGiaTangCa : double</text>
+    <text class="text" x="14" y="104">- hoTroAnCa : double</text>
+
+    <line class="divider" x1="0" y1="116" x2="460" y2="116" />
+
+    <!-- Methods -->
+    <text class="text" x="14" y="136">+ PhuHo()</text>
+    <text class="text" x="14" y="154">+ PhuHo(..., soGioTangCa, donGiaTangCa, hoTroAnCa)</text>
+    <text class="text" x="14" y="172">+ getSoGioTangCa() / setSoGioTangCa(soGioTangCa)</text>
+    <text class="text" x="14" y="190">+ getDonGiaTangCa() / setDonGiaTangCa(donGiaTangCa)</text>
+    <text class="text" x="14" y="208">+ getHoTroAnCa() / setHoTroAnCa(hoTroAnCa)</text>
+    <text class="override" x="14" y="232">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
+    <text class="override" x="14" y="250">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
+    <text class="override" x="14" y="268">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
+  </g>
+</svg>
