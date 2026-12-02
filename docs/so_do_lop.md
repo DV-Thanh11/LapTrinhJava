@@ -1,6 +1,6 @@
-# Sơ đồ lớp UML - Chủ đề Thợ xây (TH1)
+# Sơ đồ lớp UML - Chủ đề Thợ xây (TH2)
 
-Tài liệu này mô tả thiết kế hướng đối tượng cho hệ thống **Quản lý Thợ xây** phục vụ bài thực hành **TH1**, đảm bảo nền tảng chuẩn bị cho việc mở rộng sang **TH2**.
+Tài liệu này mô tả thiết kế hướng đối tượng nâng cấp cho bài thực hành **TH2**, áp dụng đầy đủ **Interface (`IAction`)**, **Abstract Class (`ThoXay`)**, **Kế thừa & Đa hình (`ThoChinh`, `PhuHo`)**, **Xử lý ngoại lệ (`IllegalArgumentException`)** và lớp kiểm thử **`Main`** (`try - catch - finally`).
 
 > [!TIP]
 > Bạn có thể xem sơ đồ trực tiếp bằng Mermaid ngay dưới đây (hiển thị tự động trên GitHub/VS Code) hoặc mở file ảnh vector [so_do_lop.svg](so_do_lop.svg) bằng trình duyệt.
@@ -9,7 +9,15 @@ Tài liệu này mô tả thiết kế hướng đối tượng cho hệ thống
 
 ```mermaid
 classDiagram
+    class IAction {
+        <<interface>>
+        +tinhLuong() double
+        +hienThiThongTin() void
+        +lamViec() void
+    }
+
     class ThoXay {
+        <<abstract>>
         -String maTho
         -String hoTen
         -int namSinh
@@ -17,6 +25,7 @@ classDiagram
         #double luongCoBanNgay
         +ThoXay()
         +ThoXay(maTho, hoTen, namSinh, soNgayCong, luongCoBanNgay)
+        -requireNonBlank(String value, String fieldName) String
         +getMaTho() String
         +setMaTho(String maTho) void
         +getHoTen() String
@@ -27,8 +36,9 @@ classDiagram
         +setSoNgayCong(int soNgayCong) void
         +getLuongCoBanNgay() double
         +setLuongCoBanNgay(double luongCoBanNgay) void
-        +layChucVu() String
-        +tinhLuong() double
+        +layChucVu()* String
+        +tinhLuong()* double
+        +lamViec()* void
         +hienThiThongTin() void
         +toString() String
     }
@@ -47,6 +57,7 @@ classDiagram
         +setPhuCapTrachNhiem(double phuCapTrachNhiem) void
         +layChucVu() String «override»
         +tinhLuong() double «override»
+        +lamViec() void «override»
         +hienThiThongTin() void «override»
     }
 
@@ -64,45 +75,50 @@ classDiagram
         +setHoTroAnCa(double hoTroAnCa) void
         +layChucVu() String «override»
         +tinhLuong() double «override»
+        +lamViec() void «override»
         +hienThiThongTin() void «override»
     }
 
-    ThoXay <|-- ThoChinh : kế thừa (extends)
-    ThoXay <|-- PhuHo : kế thừa (extends)
+    class Main {
+        +main(String[] args) void
+    }
+
+    IAction <|.. ThoXay : implements
+    ThoXay <|-- ThoChinh : extends
+    ThoXay <|-- PhuHo : extends
+    Main ..> ThoXay : phụ thuộc
+    Main ..> ThoChinh : phụ thuộc
+    Main ..> PhuHo : phụ thuộc
 ```
 
 ---
 
-## 2. Giải thích thiết kế hướng đối tượng
+## 2. Các nâng cấp chính ở TH2
 
-### Ký hiệu mức độ truy cập (Encapsulation)
-- `-` (`private`): Thuộc tính chỉ truy cập trực tiếp bên trong chính lớp đó, bên ngoài giao tiếp thông qua các phương thức `getter` / `setter` có kiểm tra dữ liệu hợp lệ.
-- `#` (`protected`): Thuộc tính `luongCoBanNgay` ở lớp cha `ThoXay` cho phép các lớp con (`ThoChinh`, `PhuHo`) truy cập trực tiếp trong công thức tính lương.
-- `+` (`public`): Các constructor và phương thức nghiệp vụ công khai.
+### A. Giao diện `IAction` (`<<interface>>`)
+- Chuẩn hóa bộ hành động chung cho mọi nhân sự thợ xây:
+  - `tinhLuong()`
+  - `hienThiThongTin()`
+  - `lamViec()`
+- Cho phép lớp `Main` quản lý đồng nhất các đối tượng thông qua kiểu giao diện `IAction[]`.
 
-### Quan hệ kế thừa và Ghi đè (Inheritance & Override)
-1. **Lớp cha `ThoXay`**:
-   - Chứa các thuộc tính chung của mọi thợ xây: `maTho`, `hoTen`, `namSinh`, `soNgayCong`, `luongCoBanNgay`.
-   - Công thức tính lương cơ bản:
-     $$\text{Lương} = \text{soNgayCong} \times \text{luongCoBanNgay}$$
-2. **Lớp con `ThoChinh` kế thừa `ThoXay`**:
-   - Bổ sung thuộc tính đặc thù: `bacTho` (1–7), `heSoTayNghe`, `phuCapTrachNhiem`.
-   - `@Override layChucVu()`: trả về `"Thợ chính"`.
-   - `@Override tinhLuong()`:
-     $$\text{Lương} = (\text{soNgayCong} \times \text{luongCoBanNgay} \times \text{heSoTayNghe}) + \text{phuCapTrachNhiem}$$
-   - `@Override hienThiThongTin()`: gọi `super.hienThiThongTin()` và in thêm bậc thợ, hệ số tay nghề, phụ cấp trách nhiệm.
-3. **Lớp con `PhuHo` kế thừa `ThoXay`**:
-   - Bổ sung thuộc tính đặc thù: `soGioTangCa`, `donGiaTangCa`, `hoTroAnCa`.
-   - `@Override layChucVu()`: trả về `"Phụ hồ"`.
-   - `@Override tinhLuong()`:
-     $$\text{Lương} = (\text{soNgayCong} \times \text{luongCoBanNgay}) + (\text{soGioTangCa} \times \text{donGiaTangCa}) + \text{hoTroAnCa}$$
-   - `@Override hienThiThongTin()`: gọi `super.hienThiThongTin()` và in thêm thông tin tăng ca, hỗ trợ ăn ca.
+### B. Lớp trừu tượng `ThoXay` (`<<abstract>>`)
+- Khai báo `public abstract class ThoXay implements IAction`, không cho phép khởi tạo trực tiếp `new ThoXay(...)`.
+- Giữ lại các thuộc tính dùng chung (`maTho`, `hoTen`, `namSinh`, `soNgayCong`, `luongCoBanNgay`), bộ `getter`/`setter` (`final` cho các setter gọi trong constructor), `hienThiThongTin()` và `toString()`.
+- Định nghĩa các phương thức `abstract`: `layChucVu()`, `tinhLuong()`, `lamViec()` để bắt buộc `ThoChinh` và `PhuHo` phải cài đặt cụ thể.
 
----
-
-## 3. Định hướng mở rộng cho bài thực hành TH2
-
-Cấu trúc hiện tại sẵn sàng để phát triển tiếp ở **TH2**:
-- Có thể thêm lớp quản lý danh sách (ví dụ `QuanLyThoXay` dùng `ArrayList<ThoXay>`) để nhập/xuất, tìm kiếm, sắp xếp theo lương hoặc theo mã thợ.
-- Có thể chuyển `ThoXay` thành lớp trừu tượng (`abstract class`) hoặc bổ sung `interface` (ví dụ `ITinhLuong`, `IXuatBaoCao`).
-- Có thể bổ sung lớp xử lý đọc/ghi file văn bản hoặc CSV/JSON và xử lý ngoại lệ (`try-catch`, custom exception).
+### C. Xử lý ngoại lệ (`IllegalArgumentException`) & Lớp `Main`
+Tất cả constructor (qua setter) và các phương thức `setter` đều kiểm tra tính hợp lệ và ném `IllegalArgumentException` nếu vi phạm:
+- `ThoXay`:
+  - `maTho`, `hoTen` rỗng hoặc chỉ chứa khoảng trắng.
+  - `namSinh` ngoài khoảng `1940 - 2008`.
+  - `soNgayCong` ngoài khoảng `0 - 31`.
+  - `luongCoBanNgay < 0`.
+- `ThoChinh`:
+  - `bacTho` ngoài khoảng `1 - 7`.
+  - `heSoTayNghe < 1.0`.
+  - `phuCapTrachNhiem < 0`.
+- `PhuHo`:
+  - `soGioTangCa < 0`, `donGiaTangCa < 0`, `hoTroAnCa < 0`.
+- `Main`:
+  - Phụ thuộc vào `ThoXay` (cùng `IAction`), `ThoChinh` và `PhuHo` để chạy thử nghiệm đa hình và bắt lỗi an toàn bằng khối `try { ... } catch { ... } finally { ... }`.

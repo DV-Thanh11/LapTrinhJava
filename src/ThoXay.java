@@ -1,41 +1,18 @@
-/**
- * Lớp cha ThoXay (Thợ xây) mô tả thông tin chung và hành vi cơ bản
- * của một người thợ làm việc tại công trình xây dựng.
- * <p>
- * Đây là lớp nền tảng cho bài thực hành TH1 và có thể tiếp tục mở rộng
- * (ví dụ: chuyển sang abstract/interface, quản lý danh sách, đọc/ghi file) ở TH2.
- * </p>
- */
-public class ThoXay {
-    // Các thuộc tính đóng gói (Encapsulation) với mức truy cập private
+public abstract class ThoXay implements IAction {
     private String maTho;
     private String hoTen;
     private int namSinh;
     private int soNgayCong;
-
-    // Mức lương cơ bản theo ngày dùng protected để các lớp con có thể truy cập trực tiếp khi tính lương
     protected double luongCoBanNgay;
 
-    /**
-     * Constructor mặc định không tham số.
-     */
     public ThoXay() {
-        this.maTho = "";
+        this.maTho = "TX000";
         this.hoTen = "Chưa cập nhật";
         this.namSinh = 1990;
         this.soNgayCong = 0;
         this.luongCoBanNgay = 0.0;
     }
 
-    /**
-     * Constructor đầy đủ tham số để khởi tạo đối tượng ThoXay.
-     *
-     * @param maTho          Mã định danh của thợ xây
-     * @param hoTen          Họ và tên thợ xây
-     * @param namSinh        Năm sinh
-     * @param soNgayCong     Số ngày công thực tế trong tháng (>= 0)
-     * @param luongCoBanNgay Mức lương cơ bản mỗi ngày công (VNĐ, >= 0)
-     */
     public ThoXay(String maTho, String hoTen, int namSinh, int soNgayCong, double luongCoBanNgay) {
         setMaTho(maTho);
         setHoTen(hoTen);
@@ -44,83 +21,71 @@ public class ThoXay {
         setLuongCoBanNgay(luongCoBanNgay);
     }
 
-    // ==================== Getter & Setter ====================
+    private String requireNonBlank(String value, String fieldName) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " không được để trống.");
+        }
+        return value.trim();
+    }
 
     public String getMaTho() {
         return maTho;
     }
 
-    public void setMaTho(String maTho) {
-        this.maTho = (maTho != null) ? maTho.trim() : "";
+    public final void setMaTho(String maTho) {
+        this.maTho = requireNonBlank(maTho, "Mã thợ");
     }
 
     public String getHoTen() {
         return hoTen;
     }
 
-    public void setHoTen(String hoTen) {
-        if (hoTen != null && !hoTen.trim().isEmpty()) {
-            this.hoTen = hoTen.trim();
-        }
+    public final void setHoTen(String hoTen) {
+        this.hoTen = requireNonBlank(hoTen, "Họ tên");
     }
 
     public int getNamSinh() {
         return namSinh;
     }
 
-    public void setNamSinh(int namSinh) {
-        if (namSinh >= 1940 && namSinh <= 2015) {
-            this.namSinh = namSinh;
+    public final void setNamSinh(int namSinh) {
+        if (namSinh < 1940 || namSinh > 2008) {
+            throw new IllegalArgumentException("Năm sinh phải nằm trong khoảng 1940 - 2008.");
         }
+        this.namSinh = namSinh;
     }
 
     public int getSoNgayCong() {
         return soNgayCong;
     }
 
-    public void setSoNgayCong(int soNgayCong) {
-        if (soNgayCong >= 0) {
-            this.soNgayCong = soNgayCong;
+    public final void setSoNgayCong(int soNgayCong) {
+        if (soNgayCong < 0 || soNgayCong > 31) {
+            throw new IllegalArgumentException("Số ngày công phải nằm trong khoảng 0 - 31.");
         }
+        this.soNgayCong = soNgayCong;
     }
 
     public double getLuongCoBanNgay() {
         return luongCoBanNgay;
     }
 
-    public void setLuongCoBanNgay(double luongCoBanNgay) {
-        if (luongCoBanNgay >= 0) {
-            this.luongCoBanNgay = luongCoBanNgay;
+    public final void setLuongCoBanNgay(double luongCoBanNgay) {
+        if (luongCoBanNgay < 0) {
+            throw new IllegalArgumentException("Lương cơ bản theo ngày không được âm.");
         }
+        this.luongCoBanNgay = luongCoBanNgay;
     }
 
-    // ==================== Nghiệp vụ & Hiển thị ====================
+    public abstract String layChucVu();
 
-    /**
-     * Trả về tên chức vụ/vị trí công việc.
-     * Lớp con sẽ ghi đè (override) phương thức này.
-     *
-     * @return Chuỗi mô tả chức vụ
-     */
-    public String layChucVu() {
-        return "Thợ xây";
-    }
+    @Override
+    public abstract double tinhLuong();
 
-    /**
-     * Tính lương tháng của thợ xây theo công thức cơ bản:
-     * {@code soNgayCong * luongCoBanNgay}.
-     * Các lớp con sẽ ghi đè (override) để áp dụng công thức tính lương riêng.
-     *
-     * @return Tổng tiền lương (VNĐ)
-     */
-    public double tinhLuong() {
-        return soNgayCong * luongCoBanNgay;
-    }
+    @Override
+    public abstract void lamViec();
 
-    /**
-     * Hiển thị thông tin chi tiết của thợ xây ra màn hình console.
-     * Lớp con có thể ghi đè và gọi {@code super.hienThiThongTin()} để mở rộng thông tin.
-     */
+    @Override
     public void hienThiThongTin() {
         System.out.println("--------------------------------------------------");
         System.out.printf("Mã thợ          : %s%n", maTho);

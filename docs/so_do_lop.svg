@@ -1,111 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760">
-  <defs>
-    <style>
-      .bg { fill: #f8fafc; }
-      .box { fill: #ffffff; stroke: #1e293b; stroke-width: 2; rx: 6; }
-      .header-parent { fill: #1d4ed8; }
-      .header-child { fill: #0f766e; }
-      .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
-      .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-style: italic; fill: #dbeafe; text-anchor: middle; }
-      .text { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; fill: #0f172a; }
-      .override { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; font-weight: bold; fill: #b45309; }
-      .divider { stroke: #cbd5e1; stroke-width: 1.5; }
-      .inherit { stroke: #1e293b; stroke-width: 2; fill: none; }
-      .arrow-head { fill: #ffffff; stroke: #1e293b; stroke-width: 2; }
-      .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
-    </style>
-  </defs>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960">
+  <!-- Nền tổng thể -->
+  <rect x="0" y="0" width="1240" height="960" fill="#f8fafc" />
 
-  <rect class="bg" width="1060" height="760" />
-
-  <!-- Title -->
-  <text x="530" y="30" style="font-family:'Segoe UI',Arial,sans-serif;font-size:20px;font-weight:bold;fill:#0f172a;text-anchor:middle;">
-    SƠ ĐỒ LỚP UML - CHỦ ĐỀ THỢ XÂY (TH1)
+  <!-- Tiêu đề -->
+  <text x="620" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    SƠ ĐỒ LỚP UML - CHỦ ĐỀ THỢ XÂY (TH2)
   </text>
 
-  <!-- Parent Class: ThoXay -->
-  <g transform="translate(270, 50)">
-    <rect class="box" width="520" height="315" />
-    <path class="header-parent" d="M 0,6 Q 0,0 6,0 L 514,0 Q 520,0 520,6 L 520,48 L 0,48 Z" />
-    <text class="sub" x="260" y="18">&lt;&lt;Lớp cha&gt;&gt;</text>
-    <text class="title" x="260" y="38">ThoXay</text>
+  <!-- ==================== 1. INTERFACE: IAction (Trái trên) ==================== -->
+  <rect x="30" y="95" width="300" height="145" rx="6" ry="6" fill="#ffffff" stroke="#4c1d95" stroke-width="2" />
+  <rect x="30" y="95" width="300" height="48" rx="6" ry="6" fill="#7c3aed" />
+  <rect x="30" y="130" width="300" height="13" fill="#7c3aed" />
+  <text x="180" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#ede9fe" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+  <text x="180" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">IAction</text>
+  <line x1="30" y1="143" x2="330" y2="143" stroke="#4c1d95" stroke-width="1.5" />
+  <text x="45" y="170" font-family="Consolas, Courier New, monospace" font-size="13" fill="#0f172a">+ tinhLuong() : double</text>
+  <text x="45" y="194" font-family="Consolas, Courier New, monospace" font-size="13" fill="#0f172a">+ hienThiThongTin() : void</text>
+  <text x="45" y="218" font-family="Consolas, Courier New, monospace" font-size="13" fill="#0f172a">+ lamViec() : void</text>
 
-    <!-- Attributes -->
-    <text class="text" x="14" y="68">- maTho : String</text>
-    <text class="text" x="14" y="86">- hoTen : String</text>
-    <text class="text" x="14" y="104">- namSinh : int</text>
-    <text class="text" x="14" y="122">- soNgayCong : int</text>
-    <text class="text" x="14" y="140"># luongCoBanNgay : double</text>
+  <!-- ==================== 2. ABSTRACT CLASS: ThoXay (Giữa trên) ==================== -->
+  <rect x="440" y="60" width="580" height="310" rx="6" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <rect x="440" y="60" width="580" height="48" rx="6" ry="6" fill="#1d4ed8" />
+  <rect x="440" y="95" width="580" height="13" fill="#1d4ed8" />
+  <text x="730" y="79" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#dbeafe" text-anchor="middle">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="730" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="italic" fill="#ffffff" text-anchor="middle">ThoXay</text>
+  <line x1="440" y1="108" x2="1020" y2="108" stroke="#1e293b" stroke-width="1.5" />
 
-    <line class="divider" x1="0" y1="152" x2="520" y2="152" />
+  <text x="456" y="130" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- maTho : String</text>
+  <text x="720" y="130" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- hoTen : String</text>
+  <text x="456" y="150" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- namSinh : int</text>
+  <text x="720" y="150" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- soNgayCong : int</text>
+  <text x="456" y="170" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a"># luongCoBanNgay : double</text>
 
-    <!-- Methods -->
-    <text class="text" x="14" y="172">+ ThoXay()</text>
-    <text class="text" x="14" y="190">+ ThoXay(maTho, hoTen, namSinh, soNgayCong, luongCoBanNgay)</text>
-    <text class="text" x="14" y="208">+ getMaTho() / setMaTho(maTho)</text>
-    <text class="text" x="14" y="226">+ getHoTen() / setHoTen(hoTen)</text>
-    <text class="text" x="14" y="244">+ getNamSinh() / setNamSinh(namSinh)</text>
-    <text class="text" x="14" y="262">+ getSoNgayCong() / setSoNgayCong(soNgayCong)</text>
-    <text class="text" x="14" y="280">+ getLuongCoBanNgay() / setLuongCoBanNgay(luongCoBanNgay)</text>
-    <text class="text" x="14" y="298">+ layChucVu() : String | + tinhLuong() : double | + hienThiThongTin() : void</text>
-  </g>
+  <line x1="440" y1="182" x2="1020" y2="182" stroke="#cbd5e1" stroke-width="1.5" />
 
-  <!-- Inheritance Connectors -->
-  <line class="inherit" x1="530" y1="365" x2="530" y2="405" />
-  <line class="inherit" x1="255" y1="405" x2="805" y2="405" />
-  <line class="inherit" x1="255" y1="405" x2="255" y2="445" />
-  <line class="inherit" x1="805" y1="405" x2="805" y2="445" />
-  <polygon class="arrow-head" points="530,365 520,383 540,383" />
-  <text class="label" x="355" y="398">extends (kế thừa)</text>
-  <text class="label" x="625" y="398">extends (kế thừa)</text>
+  <text x="456" y="204" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ ThoXay()</text>
+  <text x="456" y="223" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ ThoXay(maTho, hoTen, namSinh, soNgayCong, luongCoBanNgay)</text>
+  <text x="456" y="242" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- requireNonBlank(value, fieldName) : String</text>
+  <text x="456" y="261" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ getters / final setters (throws IllegalArgumentException)</text>
+  <text x="456" y="284" font-family="Consolas, Courier New, monospace" font-size="12.5" font-style="italic" fill="#1e40af">+ layChucVu() : String {abstract}</text>
+  <text x="456" y="303" font-family="Consolas, Courier New, monospace" font-size="12.5" font-style="italic" fill="#1e40af">+ tinhLuong() : double {abstract}</text>
+  <text x="456" y="322" font-family="Consolas, Courier New, monospace" font-size="12.5" font-style="italic" fill="#1e40af">+ lamViec() : void {abstract}</text>
+  <text x="456" y="343" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ hienThiThongTin() : void</text>
+  <text x="740" y="343" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ toString() : String</text>
 
-  <!-- Child Class 1: ThoChinh -->
-  <g transform="translate(25, 445)">
-    <rect class="box" width="460" height="285" />
-    <path class="header-child" d="M 0,6 Q 0,0 6,0 L 454,0 Q 460,0 460,6 L 460,48 L 0,48 Z" />
-    <text class="sub" x="230" y="18">&lt;&lt;Lớp con&gt;&gt;</text>
-    <text class="title" x="230" y="38">ThoChinh</text>
+  <!-- Quan hệ implements: ThoXay ..|> IAction (mũi tên nét đứt ngang sang trái) -->
+  <line x1="440" y1="168" x2="348" y2="168" stroke="#4c1d95" stroke-width="2" stroke-dasharray="7,5" />
+  <polygon points="330,168 348,158 348,178" fill="#ffffff" stroke="#4c1d95" stroke-width="2" />
+  <text x="385" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95" text-anchor="middle">implements</text>
 
-    <!-- Attributes -->
-    <text class="text" x="14" y="68">- bacTho : int</text>
-    <text class="text" x="14" y="86">- heSoTayNghe : double</text>
-    <text class="text" x="14" y="104">- phuCapTrachNhiem : double</text>
+  <!-- Quan hệ kế thừa: ThoChinh, PhuHo kế thừa ThoXay -->
+  <line x1="730" y1="370" x2="730" y2="412" stroke="#1e293b" stroke-width="2" />
+  <polygon points="730,370 720,388 740,388" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <line x1="275" y1="412" x2="965" y2="412" stroke="#1e293b" stroke-width="2" />
+  <line x1="275" y1="412" x2="275" y2="445" stroke="#1e293b" stroke-width="2" />
+  <line x1="965" y1="412" x2="965" y2="445" stroke="#1e293b" stroke-width="2" />
+  <text x="490" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">extends</text>
+  <text x="860" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">extends</text>
 
-    <line class="divider" x1="0" y1="116" x2="460" y2="116" />
+  <!-- ==================== 3. CHILD CLASS 1: ThoChinh ==================== -->
+  <rect x="45" y="445" width="460" height="290" rx="6" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <rect x="45" y="445" width="460" height="48" rx="6" ry="6" fill="#0f766e" />
+  <rect x="45" y="480" width="460" height="13" fill="#0f766e" />
+  <text x="275" y="464" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#ccfbf1" text-anchor="middle">&lt;&lt;Lớp con&gt;&gt;</text>
+  <text x="275" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">ThoChinh</text>
+  <line x1="45" y1="493" x2="505" y2="493" stroke="#1e293b" stroke-width="1.5" />
 
-    <!-- Methods -->
-    <text class="text" x="14" y="136">+ ThoChinh()</text>
-    <text class="text" x="14" y="154">+ ThoChinh(..., bacTho, heSoTayNghe, phuCapTrachNhiem)</text>
-    <text class="text" x="14" y="172">+ getBacTho() / setBacTho(bacTho)</text>
-    <text class="text" x="14" y="190">+ getHeSoTayNghe() / setHeSoTayNghe(heSoTayNghe)</text>
-    <text class="text" x="14" y="208">+ getPhuCapTrachNhiem() / setPhuCapTrachNhiem(...)</text>
-    <text class="override" x="14" y="232">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
-    <text class="override" x="14" y="250">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
-    <text class="override" x="14" y="268">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
-  </g>
+  <text x="61" y="515" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- bacTho : int</text>
+  <text x="61" y="534" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- heSoTayNghe : double</text>
+  <text x="61" y="553" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- phuCapTrachNhiem : double</text>
 
-  <!-- Child Class 2: PhuHo -->
-  <g transform="translate(575, 445)">
-    <rect class="box" width="460" height="285" />
-    <path class="header-child" d="M 0,6 Q 0,0 6,0 L 454,0 Q 460,0 460,6 L 460,48 L 0,48 Z" />
-    <text class="sub" x="230" y="18">&lt;&lt;Lớp con&gt;&gt;</text>
-    <text class="title" x="230" y="38">PhuHo</text>
+  <line x1="45" y1="566" x2="505" y2="566" stroke="#cbd5e1" stroke-width="1.5" />
 
-    <!-- Attributes -->
-    <text class="text" x="14" y="68">- soGioTangCa : int</text>
-    <text class="text" x="14" y="86">- donGiaTangCa : double</text>
-    <text class="text" x="14" y="104">- hoTroAnCa : double</text>
+  <text x="61" y="586" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ ThoChinh()</text>
+  <text x="61" y="605" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ ThoChinh(..., bacTho, heSoTayNghe, phuCapTN)</text>
+  <text x="61" y="624" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ getters / final setters (throws IllegalArgumentException)</text>
+  <text x="61" y="648" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
+  <text x="61" y="667" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
+  <text x="61" y="686" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ lamViec() : void &lt;&lt;@Override&gt;&gt;</text>
+  <text x="61" y="705" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
 
-    <line class="divider" x1="0" y1="116" x2="460" y2="116" />
+  <!-- ==================== 4. CHILD CLASS 2: PhuHo ==================== -->
+  <rect x="735" y="445" width="460" height="290" rx="6" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <rect x="735" y="445" width="460" height="48" rx="6" ry="6" fill="#0f766e" />
+  <rect x="735" y="480" width="460" height="13" fill="#0f766e" />
+  <text x="965" y="464" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#ccfbf1" text-anchor="middle">&lt;&lt;Lớp con&gt;&gt;</text>
+  <text x="965" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">PhuHo</text>
+  <line x1="735" y1="493" x2="1195" y2="493" stroke="#1e293b" stroke-width="1.5" />
 
-    <!-- Methods -->
-    <text class="text" x="14" y="136">+ PhuHo()</text>
-    <text class="text" x="14" y="154">+ PhuHo(..., soGioTangCa, donGiaTangCa, hoTroAnCa)</text>
-    <text class="text" x="14" y="172">+ getSoGioTangCa() / setSoGioTangCa(soGioTangCa)</text>
-    <text class="text" x="14" y="190">+ getDonGiaTangCa() / setDonGiaTangCa(donGiaTangCa)</text>
-    <text class="text" x="14" y="208">+ getHoTroAnCa() / setHoTroAnCa(hoTroAnCa)</text>
-    <text class="override" x="14" y="232">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
-    <text class="override" x="14" y="250">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
-    <text class="override" x="14" y="268">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
-  </g>
+  <text x="751" y="515" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- soGioTangCa : int</text>
+  <text x="751" y="534" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- donGiaTangCa : double</text>
+  <text x="751" y="553" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">- hoTroAnCa : double</text>
+
+  <line x1="735" y1="566" x2="1195" y2="566" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <text x="751" y="586" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ PhuHo()</text>
+  <text x="751" y="605" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ PhuHo(..., soGioTangCa, donGiaTangCa, hoTroAnCa)</text>
+  <text x="751" y="624" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#0f172a">+ getters / final setters (throws IllegalArgumentException)</text>
+  <text x="751" y="648" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ layChucVu() : String &lt;&lt;@Override&gt;&gt;</text>
+  <text x="751" y="667" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ tinhLuong() : double &lt;&lt;@Override&gt;&gt;</text>
+  <text x="751" y="686" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ lamViec() : void &lt;&lt;@Override&gt;&gt;</text>
+  <text x="751" y="705" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#b45309">+ hienThiThongTin() : void &lt;&lt;@Override&gt;&gt;</text>
+
+  <!-- ==================== 5. CLASS: Main (Dưới cùng ở giữa) ==================== -->
+  <rect x="460" y="810" width="320" height="115" rx="6" ry="6" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <rect x="460" y="810" width="320" height="42" rx="6" ry="6" fill="#334155" />
+  <rect x="460" y="840" width="320" height="12" fill="#334155" />
+  <text x="620" y="836" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Main</text>
+  <line x1="460" y1="852" x2="780" y2="852" stroke="#1e293b" stroke-width="1.5" />
+  <text x="476" y="882" font-family="Consolas, Courier New, monospace" font-size="13" fill="#0f172a">+ main(String[] args) : void</text>
+  <text x="476" y="906" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-style="italic" fill="#475569">(try - catch - finally kiểm thử ngoại lệ)</text>
+
+  <!-- Quan hệ phụ thuộc từ Main tới ThoChinh, ThoXay, PhuHo -->
+  <!-- Main ..> ThoChinh -->
+  <line x1="510" y1="810" x2="365" y2="735" stroke="#475569" stroke-width="2" stroke-dasharray="6,5" />
+  <polyline points="373,748 365,735 380,736" fill="none" stroke="#475569" stroke-width="2" />
+  <text x="415" y="788" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">phụ thuộc</text>
+
+  <!-- Main ..> ThoXay (đi dọc khe giữa 2 lớp con lên ThoXay) -->
+  <line x1="620" y1="810" x2="620" y2="372" stroke="#475569" stroke-width="2" stroke-dasharray="6,5" />
+  <polyline points="613,385 620,372 627,385" fill="none" stroke="#475569" stroke-width="2" />
+  <text x="658" y="782" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">phụ thuộc</text>
+
+  <!-- Main ..> PhuHo -->
+  <line x1="730" y1="810" x2="875" y2="735" stroke="#475569" stroke-width="2" stroke-dasharray="6,5" />
+  <polyline points="860,736 875,735 867,748" fill="none" stroke="#475569" stroke-width="2" />
+  <text x="825" y="788" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">phụ thuộc</text>
 </svg>

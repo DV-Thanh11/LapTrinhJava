@@ -1,9 +1,10 @@
-# Dự án Java: Quản lý Thợ xây (Bài thực hành TH1)
+# Dự án Java: Quản lý Thợ xây (TH1 & TH2)
 
-Dự án minh họa các nguyên lý cốt lõi của Lập trình Hướng đối tượng (OOP) trong Java thông qua bài toán **Quản lý Thợ xây** tại công trình:
-- **Đóng gói (Encapsulation):** Sử dụng `private` / `protected` kết hợp `getter`/`setter` có kiểm tra dữ liệu hợp lệ.
-- **Kế thừa (Inheritance):** Lớp cha `ThoXay` và hai lớp con `ThoChinh`, `PhuHo`.
-- **Ghi đè & Đa hình (Override & Polymorphism):** Ghi đè `layChucVu()`, `tinhLuong()`, `hienThiThongTin()` và xử lý thống nhất qua mảng kiểu lớp cha `ThoXay[]`.
+Dự án minh họa đầy đủ các nguyên lý Lập trình Hướng đối tượng (OOP) trong Java thông qua bài toán **Quản lý Thợ xây** tại công trình, đã hoàn thiện nâng cấp lên **Bài thực hành TH2**:
+- **Giao diện (Interface):** `IAction` định nghĩa các hành động chung (`tinhLuong()`, `hienThiThongTin()`, `lamViec()`).
+- **Lớp trừu tượng (Abstract Class):** `ThoXay` triển khai `IAction`, giữ thuộc tính/phương thức chung và khai báo `abstract` cho các hành vi đặc thù (`layChucVu()`, `tinhLuong()`, `lamViec()`).
+- **Kế thừa & Đa hình (Inheritance & Polymorphism):** Hai lớp con `ThoChinh` và `PhuHo` kế thừa `ThoXay`, cài đặt đầy đủ phương thức trừu tượng và ghi đè `hienThiThongTin()`.
+- **Xử lý ngoại lệ (Exception Handling):** Kiểm tra đầu vào trong constructor/`final` setter và ném `IllegalArgumentException`; `Main` dùng đầy đủ khối `try - catch - finally` để kiểm thử cả dữ liệu hợp lệ và dữ liệu sai.
 
 ---
 
@@ -12,36 +13,36 @@ Dự án minh họa các nguyên lý cốt lõi của Lập trình Hướng đ�
 ```text
 LTjava/
 ├── docs/
-│   ├── so_do_lop.md       # Sơ đồ lớp UML (Mermaid) và giải thích thiết kế chi tiết
+│   ├── so_do_lop.md       # Sơ đồ lớp UML (Mermaid) và giải thích thiết kế TH2
 │   └── so_do_lop.svg      # Ảnh sơ đồ lớp UML dạng vector (mở trực tiếp trên trình duyệt)
 ├── src/
-│   ├── ThoXay.java        # Lớp cha ThoXay
-│   ├── ThoChinh.java      # Lớp con ThoChinh (kế thừa ThoXay)
-│   ├── PhuHo.java         # Lớp con PhuHo (kế thừa ThoXay)
-│   └── Main.java          # Chương trình chính chạy thử nghiệm TH1
+│   ├── IAction.java       # Giao diện hành động chung
+│   ├── ThoXay.java        # Lớp trừu tượng ThoXay (implements IAction)
+│   ├── ThoChinh.java      # Lớp con ThoChinh (extends ThoXay)
+│   ├── PhuHo.java         # Lớp con PhuHo (extends ThoXay)
+│   └── Main.java          # Chương trình chạy thử TH2 & kiểm thử try-catch-finally
 ├── .gitignore             # Cấu hình bỏ qua file biên dịch & IDE cho dự án Java
-└── README.md              # Tài liệu hướng dẫn sử dụng và phát triển dự án
+└── README.md              # Tài liệu hướng dẫn sử dụng
 ```
 
 ---
 
 ## Sơ đồ lớp UML
 
-Xem chi tiết sơ đồ lớp (Mermaid + giải thích thuộc tính, phương thức, kế thừa, ghi đè) tại:
+Xem chi tiết sơ đồ lớp TH2 (`<<interface>>`, `<<abstract>>`, `implements`, `extends` và quan hệ phụ thuộc từ `Main`) tại:
 - [docs/so_do_lop.md](docs/so_do_lop.md)
 - [docs/so_do_lop.svg](docs/so_do_lop.svg)
 
 ---
 
-## Hướng dẫn biên dịch và chạy chương trình
+## Hướng dẫn biên dịch và chạy chương trình (TH2)
 
-Mở terminal (PowerShell / CMD / Git Bash) tại thư mục gốc của dự án (`LTjava/`):
+Mở terminal (PowerShell / CMD / Git Bash) tại thư mục gốc `LTjava/`:
 
 ### Biên dịch mã nguồn vào thư mục `bin/`
 ```powershell
 javac -encoding UTF-8 --release 8 -d bin src/*.java
 ```
-*(Lưu ý: Tuỳ chọn `--release 8` giúp file `.class` tương thích tốt ngay cả khi máy chạy bằng JRE 8; nếu dùng hoàn toàn JDK 11+ bạn có thể bỏ `--release 8`.)*
 
 ### Chạy chương trình
 Trên Windows PowerShell, bật UTF-8 cho console để hiển thị tiếng Việt có dấu chuẩn xác:
@@ -50,11 +51,6 @@ Trên Windows PowerShell, bật UTF-8 cho console để hiển thị tiếng Vi�
 java -cp bin Main
 ```
 
----
-
-## Định hướng phát triển sang bài thực hành TH2
-
-Dự án được tách lớp độc lập và cấu trúc thư mục rõ ràng để dễ dàng nâng cấp ở **TH2**:
-1. Thêm lớp quản lý danh sách (`QuanLyThoXay`) sử dụng `ArrayList<ThoXay>` với chức năng thêm, sửa, xóa, tìm kiếm, sắp xếp theo lương.
-2. Áp dụng `abstract class` hoặc `interface` (ví dụ `ITinhLuong`, `IXuatThongTin`) và xử lý ngoại lệ (`Exception`).
-3. Bổ sung lưu/đọc dữ liệu từ file văn bản (`.txt` / `.csv`) và xây dựng menu tương tác dòng lệnh (`Scanner`).
+### Kết quả kiểm thử trong `Main.java`
+1. **Dữ liệu hợp lệ:** Khởi tạo `ThoChinh`, `PhuHo`, duyệt mảng đa hình `IAction[]`, hiển thị thông tin, mô phỏng công việc (`lamViec()`), tính tổng quỹ lương và kết thúc khối `finally`.
+2. **Dữ liệu sai (Exception Handling):** Dùng `try - catch - finally` bắt và xử lý an toàn `IllegalArgumentException` cho 5 tình huống lỗi (mã thợ rỗng, bậc thợ ngoài khoảng 1–7, năm sinh không hợp lệ, số ngày công âm, giờ tăng ca âm).
